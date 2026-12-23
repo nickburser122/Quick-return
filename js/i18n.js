@@ -41,7 +41,7 @@ ar: {
   today: "اليوم", yearLabel: "السنة", prevMonth: "الشهر السابق", nextMonth: "الشهر التالي"
 },
 en: {
-  title: "ROI Express", navCases: "Cases", navPeople: "People", navReport: "Report",
+  title: "Quick Return", navCases: "Cases", navPeople: "People", navReport: "Report",
   settings: "Settings", theme: "Switch theme", fullApp: "Full app", language: "العربية", close: "Close", done: "Done", cancel: "Cancel", undo: "Undo", confirmAgain: "Tap to confirm", remove: "Remove", copied: "Copied",
   grand: "Total due", shortage: "Shortage", expenses: "Admin expenses", ret: "Return", perPerson: "Per person", base: "Base", due: "Due",
   pearlHint: "Each layer is one year of return, sized by its value", pearlEmpty: "The pearl gains a layer for each year of return", pearlCore: "Base",

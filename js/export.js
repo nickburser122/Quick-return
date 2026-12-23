@@ -187,7 +187,7 @@ function exportExcel(confirmed) {
     return Promise.resolve();
   }
   return withXlsx(() => {
-    XLSX.writeFile(buildWorkbook(m), `roi_express_${E.today()}.xlsx`);
+    XLSX.writeFile(buildWorkbook(m), `quick_return_${E.today()}.xlsx`);
     toast(t().exported);
   });
 }

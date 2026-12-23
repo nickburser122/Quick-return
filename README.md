@@ -1,4 +1,4 @@
-# ROI Express · العائد السريع
+# Quick Return · العائد السريع
 
 Bilingual (Arabic RTL, English LTR) calculator for returns on shortage cases, split equally between people. It runs entirely in the browser.
 

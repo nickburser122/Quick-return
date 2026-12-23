@@ -703,7 +703,7 @@ const actions = {
     renderSettings();
     toast(t().yearRemoved, () => { state.rates[y] = value; commit(); if ($("#settings").open) renderSettings(); });
   },
-  backupSave() { download(`roi_express_backup_${E.today()}.json`, JSON.stringify({ app: E.VERSION, savedAt: new Date().toISOString(), state }, null, 1), "application/json"); },
+  backupSave() { download(`quick_return_backup_${E.today()}.json`, JSON.stringify({ app: E.VERSION, savedAt: new Date().toISOString(), state }, null, 1), "application/json"); },
   backupPick: () => $("#backupFile").click(),
   reset(el) {
     if (!el.classList.contains("armed")) {

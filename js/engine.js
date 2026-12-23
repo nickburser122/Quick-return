@@ -1,7 +1,7 @@
 (function (root) {
 "use strict";
 
-const VERSION = "roi_express_2_0_0";
+const VERSION = "quick_return_2_0_0";
 const MODES = ["commercial15", "actualActual", "inclusiveMonths", "nextWorkingMonth"];
 const DAY = 86400000;
 
