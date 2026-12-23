@@ -1,21 +1,37 @@
 # ROI Express · العائد السريع
 
-Lite single-file (`index.html`) bilingual (AR/EN, RTL/LTR) calculator for returns on shortage cases, split equally across people. Everything is client-side; data is auto-saved to `localStorage` (`roiX.v1`).
+Bilingual (Arabic RTL, English LTR) calculator for returns on shortage cases, split equally between people. It runs entirely in the browser.
 
-## Features
-- Shortage cases: amount, admin-expense %, include toggles, investment basis, receipt/settlement dates (segmented input, calendar, paste-detect), custom rate, duplicate, **undo delete**, case numbering, live meta line (expense value, principal, accrual period, return).
-- New cases copy the previous case's expense/basis settings and auto-focus.
-- People: add / batch placeholders / paste / import xlsx-csv / template, **search**, **duplicate-name highlighting**, **undo delete**.
-- Settings: compounding, rounding point, expense rounding, 4 day-count rules, weekend/holidays, editable rate table (**remove year**, new year inherits last rate, missing rates flagged), margin, currency, **JSON backup/restore**, full reset.
-- Report: headline total, composition bar, stats grid (cases, people, date span, avg duration, effective annual yield, return on principal, avg due per case), auto narrative, case summary table with totals & %, return-by-year chart with value labels and table, expandable ledger (expand/collapse all, state kept on re-render), people shares, assumptions, print (Ctrl/Cmd+P on report tab).
-- Excel export (xlsx-js-style): 6 styled sheets (Summary, Cases, Yearly breakdown, Return by year, People, Assumptions), with title bands, real date / % cells, live `SUM` total formulas, % of total formulas, autofilters, RTL view for Arabic.
+## Entry points
+- `index.html`: the app (Cases, People, Report)
+- `tests.html`: engine tests, run by opening the page
 
-## Performance
-Debounced saves (flush on page hide), rAF-batched recalculation while typing, blur limited to chrome surfaces (not every card), no re-triggered entrance animations, count-up only when the total changes.
+## Structure
+- `js/engine.js`: calculation, dates, parsing, comparisons. No DOM access.
+- `js/i18n.js`: Arabic and English text, plural forms, amounts in words
+- `js/app.js`: state, storage, cases, people, settings, calendar, pearl
+- `js/report.js`: report, checks, printing, text summary
+- `js/export.js`: Excel export and people import. The Excel library loads only when needed.
+- `css/app.css`: light, dark and print styles
+- `images/icon.svg`: app icon
 
-## Entry
-- `index.html` — the app. `original.html` — untouched original for reference. `images/icon.jpg` — app icon.
+## Calculation
+- Return = opening balance × rate × factor, per calendar year. Rate = yearly rate + margin, or the case's custom rate.
+- Day rules: 15-day, actual days, inclusive months, first working day of next month.
+- Rounding: at the end, each year, or never. "Never" still posts to the cent, because amounts are payable.
+- With rounding at the end, the difference between yearly figures and the rounded return is shown as a rounding line.
+- A year without a rate counts as 0% and is flagged. Delay projections use the latest known rate and say so.
+- Average applied rate is weighted by balance and time.
+
+## Report
+Total and amount in words, composition, key figures, checks, cases, timeline, return by year, effect of a delay or another day rule, yearly detail, split with signature column in print, basis of calculation. Subject, reference, author and notes are editable. Output: print or PDF, Excel (7 sheets with formulas), plain-text summary.
+
+## Identity
+The pearl: the core is the base amount and each layer is one year of return, with area proportional to value. Each year keeps the same colour across the app.
+
+## Storage
+`localStorage` key `roiX.v1`, compatible with data and backups from version 1. The report fields are stored in `meta`. Unreadable data is copied to `roiX.v1.unreadable`, not discarded.
 
 ## Next steps
-- Optional weighted (non-equal) people split.
-- PDF export via print stylesheet refinement.
+- Confirm the default yearly rates against the official source
+- Optional weighted split between people
