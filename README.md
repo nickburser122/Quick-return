@@ -31,7 +31,3 @@ The pearl: the core is the base amount and each layer is one year of return, wit
 
 ## Storage
 `localStorage` key `roiX.v1`, compatible with data and backups from version 1. The report fields are stored in `meta`. Unreadable data is copied to `roiX.v1.unreadable`, not discarded.
-
-## Next steps
-- Confirm the default yearly rates against the official source
-- Optional weighted split between people
